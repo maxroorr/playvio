@@ -8,3 +8,5 @@ android/.gradle/
 *.pass
 *.p12
 *.pfx
+site/dl/
+android/webui/

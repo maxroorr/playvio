@@ -167,7 +167,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, MP
             case "save": db.edit().putString(a.getString(0), a.get(1).toString()).apply(); return null;
             case "library": return library();
             case "siblings": return new JSONArray();
-            case "cmd": { JSONArray c = a.getJSONArray(0); String[] s = new String[c.length()]; for (int i = 0; i < s.length; i++) s[i] = str(c.get(i)); if (s[0].equals("loadfile")) { nowPath = s[1]; s[1] = resolve(s[1]); if (hasWindowFocus() || !hasSurface) surfaceUp.await(3, TimeUnit.SECONDS); } else if (s[0].equals("stop")) nowPath = ""; cmd(s); return null; }
+            case "cmd": { JSONArray c = a.getJSONArray(0); String[] s = new String[c.length()]; for (int i = 0; i < s.length; i++) s[i] = str(c.get(i)); if (s[0].equals("loadfile")) { nowPath = s[1]; try { s[1] = resolve(s[1]); } catch (Exception e) { nowPath = ""; cmd("stop"); emit("failed", "This file could not be opened. It may have been moved or deleted."); return null; } if (hasWindowFocus() || !hasSurface) surfaceUp.await(3, TimeUnit.SECONDS); } else if (s[0].equals("stop")) nowPath = ""; cmd(s); return null; }
             case "set": set(a.getString(0), str(a.get(1))); return null;
             case "get": return get(a.getString(0));
             case "shaders": { JSONArray l = a.getJSONArray(0); cmd("change-list", "glsl-shaders", "clr", ""); for (int i = 0; i < l.length(); i++) if (l.getString(i).matches("[a-z]+")) cmd("change-list", "glsl-shaders", "append", getFilesDir() + "/shaders/" + l.getString(i) + ".glsl"); return null; }

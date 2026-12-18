@@ -1,6 +1,6 @@
 <p align="center"><a href="https://playvio.nexorallc.co"><img src="site/og.jpg" width="100%" alt="PLAYVIO, the media player for everything you own"></a></p>
 
-<p align="center"><b><a href="https://github.com/maxroorr/playvio/releases/latest/download/PLAYVIO-Setup.exe">Download For Windows</a></b> &nbsp;&nbsp; <b><a href="https://github.com/maxroorr/playvio/releases/latest/download/PLAYVIO-Android.apk">Download For Android</a></b> &nbsp;&nbsp; <b><a href="https://playvio.nexorallc.co">Try It In Your Browser</a></b></p>
+<p align="center"><b><a href="https://playvio.nexorallc.co/get/PLAYVIO-Setup.exe">Download For Windows</a></b> &nbsp;&nbsp; <b><a href="https://playvio.nexorallc.co/get/PLAYVIO-Android.apk">Download For Android</a></b> &nbsp;&nbsp; <b><a href="https://playvio.nexorallc.co">Try It In Your Browser</a></b></p>
 
 PLAYVIO is a free media player for Windows 10 and 11 (64-bit) and Android 8.0 or newer. It plays films, shows, music and streams without codec packs. There are no ads and no account.
 
@@ -23,10 +23,11 @@ PLAYVIO is a free media player for Windows 10 and 11 (64-bit) and Android 8.0 or
 
 The interface in `ui/` is shared. The Windows app is Electron with a separate `mpv.exe`; the Android app is a small Java shell over libmpv.
 
-**Android:** needs JDK 17, Gradle 8.14 and the Android SDK.
+**Android:** needs JDK 17, Node, Gradle 8.14 and the Android SDK.
 
 ```
 tools/android-libs.sh
+tools/android-ui.sh
 cd android && gradle assembleRelease
 ```
 

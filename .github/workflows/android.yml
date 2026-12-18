@@ -1,6 +1,6 @@
 name: Android
 on:
-  push: { branches: [main], paths: ['android/**', 'ui/**', 'tools/**', '.github/workflows/android.yml'] }
+  push: { branches: [main], paths: ['android/**', 'ui/**', 'tools/android*', 'tools/emulator-test.sh', '.github/workflows/android.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
@@ -14,6 +14,7 @@ jobs:
         with: { gradle-version: '8.14.3' }
       - run: tools/android-libs.sh
         env: { GH_TOKEN: '${{ github.token }}' }
+      - run: tools/android-ui.sh
       - run: cd android && gradle --no-daemon assembleRelease bundleRelease assembleDebug
       - run: |
           mkdir out; cp android/app/build/outputs/apk/release/*.apk out/PLAYVIO-unsigned.apk; cp android/app/build/outputs/bundle/release/*.aab out/PLAYVIO-unsigned.aab; cp android/app/build/outputs/apk/debug/*.apk out/test.apk; ls -la out

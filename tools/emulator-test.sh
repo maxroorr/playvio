@@ -13,10 +13,12 @@ for n in re.findall(r'<node [^>]*>',s):
 PY
 }
 adb shell settings put global window_animation_scale 0
+adb shell settings put secure immersive_mode_confirmations confirmed
+for i in $(seq 40); do adb shell "mkdir -p $S/Movies/PlayvioTest && touch $S/Movies/PlayvioTest/x && rm $S/Movies/PlayvioTest/x" && break; sleep 3; done; sleep 8
 adb shell mkdir -p $S/Movies/PlayvioTest $S/Music/PlayvioTest; adb push media/. $S/Movies/PlayvioTest/ >/dev/null; adb push music/. $S/Music/PlayvioTest/ >/dev/null
 for f in $(cd media && ls); do adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$S/Movies/PlayvioTest/$f >/dev/null; done
 for f in $(cd music && ls); do adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$S/Music/PlayvioTest/$f >/dev/null; done
-sleep 4; adb install -g app.apk || exit 1; adb logcat -c
+adb shell content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null 2>&1; sleep 10; adb install -g app.apk || exit 1; adb logcat -c
 adb shell am start -W -n $P/.MainActivity; sleep 14; shot 01-home
 tap '^Videos'; sleep 3; shot 02-videos; tap '^Music'; sleep 3; shot 03-music; tap '^Home'; sleep 2
 ID=$(adb shell content query --uri content://media/external/video/media --projection _id:_display_name | tr -d '\r' | grep -i Copper | grep -oE '_id=[0-9]+' | head -1 | cut -d= -f2); echo "video id $ID"

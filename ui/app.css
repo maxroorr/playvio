@@ -220,3 +220,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 @media(orientation:landscape){.phone .flow{height:62vh}.phone .hear{grid-template-columns:auto minmax(0,1fr);text-align:left;padding:60px 60px 120px}.phone .hear .art{width:44vh}.phone .hear~.hud .big{left:68%;bottom:116px}.phone .hear h1{font-size:26px;-webkit-line-clamp:2}.phone .hear .wd{align-self:start;padding-top:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}.load{animation-duration:1.6s!important}}
 .mini .ctl .spd,.mini .ctl [data-a=tab]{display:none}
+
+/* WebView before version 88 has no aspect-ratio */
+@supports not (aspect-ratio:1){.still{height:26vw}.sq .still{height:44vw}.row .still{height:48px}.fc{width:62vw}.hear .art{height:min(44vh,34vw)}.phone .hear .art{height:76vw;width:76vw}}

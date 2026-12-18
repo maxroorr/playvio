@@ -1,0 +1,30 @@
+  Media button session is com.nexora.playvio/PLAYVIO (userId=0)
+  Sessions Stack - have 8 sessions:
+    PLAYVIO com.nexora.playvio/PLAYVIO (userId=0)
+      ownerPid=4970, ownerUid=10192, userId=0
+      package=com.nexora.playvio
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 8
+      state=PlaybackState {state=PLAYING(3), position=18041, buffered position=0, speed=1.0, updated=159702, actions=823, custom actions=[], active item id=-1, error=null}
+      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
+      metadata: size=3, description=Copper Sky (2024), null, null
+  Media button session is com.nexora.playvio/PLAYVIO (userId=0)
+  Sessions Stack - have 8 sessions:
+    PLAYVIO com.nexora.playvio/PLAYVIO (userId=0)
+      ownerPid=4970, ownerUid=10192, userId=0
+      package=com.nexora.playvio
+      launchIntent=null
+      mediaButtonReceiver=null
+      active=true
+      flags=0
+      rating type=0
+      controllers: 9
+      state=PlaybackState {state=PAUSED(2), position=23916, buffered position=0, speed=0.0, updated=225483, actions=823, custom actions=[], active item id=-1, error=null}
+      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null
+      metadata: size=3, description=ocean, Stream, null

@@ -196,7 +196,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, MP
             case "bg": background = a.getBoolean(0); return null;
             case "shot": return shot();
             case "clip": { JSONObject o = a.getJSONObject(0); try { String f = Clip.save(this, o.getString("path"), o.getDouble("a"), o.getDouble("b"), o.optString("name", "Clip")); emit("clip", true, f); } catch (Throwable e) { emit("clip", false, ""); } return null; }
-            case "policy": ui.post(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://playvio.nexorallc.co/privacy"))); } catch (Exception e) { toast("No browser was found. Visit playvio.nexorallc.co/privacy"); } }); return null;
+            case "policy": ui.post(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://playvio.nexorallc.co/privacy"))); } catch (Exception e) { emit("toast", "No browser was found. Visit playvio.nexorallc.co/privacy"); } }); return null;
             case "share": { Uri u = a.getString(0).startsWith("content://") ? Uri.parse(a.getString(0)) : uris.get(a.getString(0)); if (u == null) throw new IOException("gone"); Intent i = new Intent(Intent.ACTION_SEND).setType(a.optString(1).equals("audio") ? "audio/*" : "video/*").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); ui.post(() -> startActivity(Intent.createChooser(i, "Share"))); return null; }
             case "exit": ui.post(() -> { if (playing && background) moveTaskToBack(true); else finish(); }); return null;
             default: return null;

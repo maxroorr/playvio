@@ -36,9 +36,12 @@ import org.json.*;
 public class MainActivity extends Activity implements SurfaceHolder.Callback, MPVLib.Sink {
     static volatile MainActivity me;
     static final String HOST = "plx.local";
+    /** The video decoders of emulators before Android 11 hang, so software is used there. Phones use the chip. */
+    static final String HW = Build.VERSION.SDK_INT < 30 && Build.HARDWARE.matches("ranchu|goldfish") ? "no" : "mediacodec,mediacodec-copy";
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newCachedThreadPool();
     private final ExecutorService play = Executors.newSingleThreadExecutor();
+    private final ExecutorService surf = Executors.newSingleThreadExecutor();
     private final ExecutorService stills = Executors.newFixedThreadPool(3);
     private final Map<String, Uri> uris = new ConcurrentHashMap<>();
     private final Object life = new Object();
@@ -70,7 +73,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, MP
     @Override protected void onStop() { super.onStop(); if (playing && (wasPip || !background)) set("pause", "yes"); wasPip = false; }
     @Override protected void onDestroy() {
         registerNoisy(false); jsReady = false; if (me == this) me = null; stopService(new Intent(this, PlayService.class));
-        video.getHolder().removeCallback(this); synchronized (life) { alive = false; MPVLib.sink = null; MPVLib.destroy(); }
+        video.getHolder().removeCallback(this); surf.shutdown(); MPVLib.sink = null; Thread end = new Thread(() -> { synchronized (life) { alive = false; MPVLib.destroy(); } }); end.start(); try { end.join(2500); } catch (InterruptedException ignored) { }
         io.shutdownNow(); play.shutdownNow(); stills.shutdownNow(); web.destroy(); super.onDestroy();
     }
     @Override public void onBackPressed() { if (jsReady) emit("back"); else super.onBackPressed(); }
@@ -84,7 +87,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, MP
         write(new File(dir, "fonts.conf"), "<fontconfig><dir>/system/fonts/</dir><dir>/product/fonts/</dir><cachedir>" + getCacheDir().getPath() + "</cachedir><alias><family>sans-serif</family><prefer><family>Roboto</family><family>Noto Sans</family></prefer></alias></fontconfig>");
         MPVLib.create(getApplicationContext());
         String[] o = {"config", "yes", "config-dir", dir, "gpu-shader-cache-dir", getCacheDir().getPath(), "icc-cache-dir", getCacheDir().getPath(), "profile", "fast", "vo", "gpu", "gpu-context", "android", "opengl-es", "yes",
-            "hwdec", "mediacodec,mediacodec-copy", "hwdec-codecs", "h264,hevc,mpeg4,mpeg2video,vp8,vp9,av1", "ao", "audiotrack,opensles", "audio-set-media-role", "yes", "tls-verify", "yes", "tls-ca-file", dir + "/cacert.pem",
+            "hwdec", HW, "hwdec-codecs", "h264,hevc,mpeg4,mpeg2video,vp8,vp9,av1", "ao", "audiotrack,opensles", "audio-set-media-role", "yes", "tls-verify", "yes", "tls-ca-file", dir + "/cacert.pem",
             "input-default-bindings", "no", "demuxer-max-bytes", "67108864", "demuxer-max-back-bytes", "33554432", "volume-max", "200", "osd-level", "0", "keep-open", "yes", "sub-auto", "fuzzy", "sub-file-paths", "subs:subtitles:Subs:Subtitles",
             "save-position-on-quit", "no", "user-agent", "PLAYVIO", "network-timeout", "20", "ytdl", "no", "load-scripts", "no", "audio-display", "no"};
         for (int i = 0; i < o.length; i += 2) MPVLib.setOptionString(o[i], o[i + 1]);
@@ -95,11 +98,18 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, MP
         for (String p : new String[]{"width", "height"}) MPVLib.observeProperty(p, 4);
         for (String p : new String[]{"track-list", "chapter-list", "aid", "sid"}) MPVLib.observeProperty(p, 1);
     }
-    @Override public void surfaceCreated(SurfaceHolder h) { synchronized (life) { if (!alive) return; MPVLib.attachSurface(h.getSurface()); MPVLib.setOptionString("force-window", "yes"); MPVLib.setPropertyString("vo", "gpu"); hasSurface = true; } surfaceUp.countDown(); }
-    @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) { set("android-surface-size", w + "x" + hh); }
-    @Override public void surfaceDestroyed(SurfaceHolder h) { synchronized (life) { if (!alive) return; hasSurface = false; MPVLib.setPropertyString("vo", "null"); MPVLib.setPropertyString("force-window", "no"); MPVLib.detachSurface(); } }
+    /* mpv can take a while to answer, so the interface thread never waits for it without a limit */
+    @Override public void surfaceCreated(SurfaceHolder h) {
+        Surface f = h.getSurface();
+        try { surf.execute(() -> { synchronized (life) { if (alive && f.isValid()) { MPVLib.attachSurface(f); MPVLib.setOptionString("force-window", "yes"); MPVLib.setPropertyString("vo", "gpu"); hasSurface = true; } } surfaceUp.countDown(); }); } catch (RejectedExecutionException ignored) { }
+    }
+    @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) { try { surf.execute(() -> set("android-surface-size", w + "x" + hh)); } catch (RejectedExecutionException ignored) { } }
+    @Override public void surfaceDestroyed(SurfaceHolder h) {
+        hasSurface = false;
+        try { surf.submit(() -> { synchronized (life) { if (!alive) return; MPVLib.setPropertyString("vo", "null"); MPVLib.setPropertyString("force-window", "no"); MPVLib.detachSurface(); } }).get(2, TimeUnit.SECONDS); } catch (Exception ignored) { }
+    }
 
-    void set(String k, String v) { synchronized (life) { if (alive) MPVLib.setPropertyString(k, v); } }
+    void set(String k, String v) { if (Looper.myLooper() == Looper.getMainLooper()) { try { surf.execute(() -> set(k, v)); } catch (RejectedExecutionException ignored) { } return; } synchronized (life) { if (alive) MPVLib.setPropertyString(k, v); } }
     String get(String k) { synchronized (life) { return alive ? MPVLib.getPropertyString(k) : null; } }
     void cmd(String... a) { synchronized (life) { if (alive) MPVLib.command(a); } }
 
@@ -162,7 +172,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, MP
     private Object handle(int id, String n, JSONArray a) throws Exception {
         switch (n) {
             case "boot": { JSONObject o = new JSONObject(), d = new JSONObject(); for (String k : new String[]{"settings", "history", "favs", "playlists", "streams", "bookmarks", "intros"}) { String v = db.getString(k, null); if (v != null) d.put(k, new JSONTokener(v).nextValue()); }
-                o.put("platform", "android").put("phone", true).put("version", getPackageManager().getPackageInfo(getPackageName(), 0).versionName).put("db", d).put("items", new JSONArray()).put("hwdec", "mediacodec,mediacodec-copy").put("thumb", "https://" + HOST + "/still?p="); return o; }
+                o.put("platform", "android").put("phone", true).put("version", getPackageManager().getPackageInfo(getPackageName(), 0).versionName).put("db", d).put("items", new JSONArray()).put("hwdec", HW).put("thumb", "https://" + HOST + "/still?p="); return o; }
             case "ready": jsReady = true; ui.post(() -> { getWindow().getDecorView().requestApplyInsets(); if (pending != null) { emit("open", pending); pending = null; } askAll(false); }); return null;
             case "save": db.edit().putString(a.getString(0), a.get(1).toString()).apply(); return null;
             case "library": return library();

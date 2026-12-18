@@ -221,5 +221,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}.load{animation-duration:1.6s!important}}
 .mini .ctl .spd,.mini .ctl [data-a=tab]{display:none}
 
+@media(pointer:coarse){::-webkit-scrollbar{width:0;height:0}}
 /* WebView before version 88 has no aspect-ratio */
-@supports not (aspect-ratio:1){.still{height:26vw}.sq .still{height:44vw}.row .still{height:48px}.fc{width:62vw}.hear .art{height:min(44vh,34vw)}.phone .hear .art{height:76vw;width:76vw}}
+@supports not (aspect-ratio:1){.still{height:26vw}.sq .still{height:44vw}.row .still{height:48px}.phone .flow{height:88vw}.fc{width:58vw}.hear .art{height:min(44vh,34vw)}.phone .hear .art{height:76vw;width:76vw}}

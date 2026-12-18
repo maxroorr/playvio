@@ -452,6 +452,6 @@ function apply(k){if(!k||k==='theme')theme();if(!k||k==='hw')set('hwdec',S.hw?en
 async function boot(){
   env=await call('boot');const d=env.db||{};S={...DEF,...(d.settings||{})};H=d.history||{};F=d.favs||[];PL=d.playlists||[];ST=d.streams||[];BM=d.bookmarks||{};IN=d.intros||{};meta=env.meta||{};FOLD=env.folders||[];
   document.documentElement.classList.toggle('phone',!!env.phone);theme();shell();setLib(env.items||[]);draw();env.phone?touch():desktopPointer();
-  P.vol=S.volume;set('volume',S.volume);apply();subStyle();await call('ready');
+  P.vol=S.volume;set('volume',S.volume);apply();subStyle();await call('ready');if(env.phone&&!CSS.supports('aspect-ratio:1'))setTimeout(()=>toast('Update Android System WebView In Play Store For The Best Look'),1500);
   call('library').then(l=>{if(l){setLib(l);redraw()}}).catch(()=>{})}
 boot();

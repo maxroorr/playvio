@@ -20,17 +20,17 @@ for f in $(cd media && ls); do adb shell am broadcast -a android.intent.action.M
 for f in $(cd music && ls); do adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$S/Music/PlayvioTest/$f >/dev/null; done
 adb shell content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null 2>&1; sleep 10; adb install -g app.apk || exit 1; adb logcat -c
 adb shell am start -W -n $P/.MainActivity; sleep 14; shot 01-home
-tap '^Videos'; sleep 3; shot 02-videos; tap '^Music'; sleep 3; shot 03-music; tap '^Home'; sleep 2
+tap '(^|[|])Videos'; sleep 3; shot 02-videos; tap '^Music'; sleep 3; shot 03-music; tap '^Home'; sleep 2
 ID=$(adb shell content query --uri content://media/external/video/media --projection _id:_display_name | tr -d '\r' | grep -i Copper | grep -oE '_id=[0-9]+' | head -1 | cut -d= -f2); echo "video id $ID"
 adb shell am start -a android.intent.action.VIEW -d content://media/external/video/media/$ID -t video/mp4 -n $P/.MainActivity --grant-read-uri-permission; sleep 9; shot 04-play
 adb shell input tap 400 300; sleep 1; shot 05-controls; sleep 5; shot 06-later
 adb shell dumpsys media_session | grep -A12 PLAYVIO | head -30 > $O/session.txt
 adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2; shot 07-paused; adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep 1
 adb shell input keyevent KEYCODE_HOME; sleep 4; shot 08-pip
-adb shell am start -n $P/.MainActivity; sleep 4; adb shell input keyevent KEYCODE_BACK; sleep 3; shot 09-back
+adb shell am start -n $P/.MainActivity; sleep 4; adb shell input keyevent KEYCODE_BACK; sleep 3; shot 09-back; sleep 9; shot 09b-back-later
 adb shell am start -a android.intent.action.VIEW -d "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/site/m/ocean.mp4" -n $P/.MainActivity; sleep 10; shot 10-stream
 adb shell input keyevent KEYCODE_BACK; sleep 2
-tap '^Music'; sleep 2; tap 'Golden|Paper|Slow'; sleep 6; shot 11-song
+tap '(^|[|])Music$'; sleep 2; tap 'Golden|Paper|Slow'; sleep 6; shot 11-song
 adb shell input keyevent KEYCODE_HOME; sleep 3; adb shell cmd statusbar expand-notifications; sleep 2; shot 12-notification; adb shell cmd statusbar collapse
 adb shell dumpsys media_session | grep -A12 PLAYVIO | head -30 >> $O/session.txt
 adb logcat -d > $O/log.txt; grep -E "FATAL|AndroidRuntime|chromium.*(Error|error)|UnsatisfiedLink|E/mpv|F libc|F DEBUG" $O/log.txt | head -80 > $O/errors.txt

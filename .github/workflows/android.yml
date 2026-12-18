@@ -44,7 +44,7 @@ jobs:
           script: tools/emulator-test.sh shots
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: shots-${{ matrix.api }}, path: shots }
+        with: { name: 'shots-${{ matrix.api }}', path: shots }
   # Results go to a branch, so they can be read with plain git.
   results:
     needs: test

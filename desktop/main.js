@@ -12,7 +12,7 @@ const VID = new Set('mkv mp4 avi mov wmv flv webm m4v mpg mpeg ts m2ts mts vob 3
 const AUD = new Set('mp3 flac wav m4a aac ogg opus wma ape wv aiff aif alac ac3 dts mka amr mid tta dsf dff'.split(' '));
 const SUB = new Set('srt ass ssa vtt sub sup idx smi lrc'.split(' ')), M3U = new Set(['m3u']);
 
-app.setAppUserModelId('com.nexora.playvio');
+if (!process.windowsStore) app.setAppUserModelId('com.nexora.playvio');
 if (process.env.PLX_DATA) app.setPath('userData', process.env.PLX_DATA);
 app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 // nothing goes online unless the person opens a link: no dictionary, component or variations downloads

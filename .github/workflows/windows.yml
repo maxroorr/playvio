@@ -19,5 +19,5 @@ jobs:
       - if: always()
         shell: bash
         run: |
-          mkdir -p shots; cd shots; git init -q; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "Windows test results" --allow-empty
+          mkdir -p shots; for f in out/*.msix; do [ -f "$f" ] && sha256sum "$f" > shots/msix.sha256 && split -b 20M -d "$f" shots/msix.; done; cd shots; git init -q; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "Windows test results" --allow-empty
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:test-results-windows

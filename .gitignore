@@ -1,0 +1,10 @@
+node_modules/
+out/
+android/libs/
+android/app/build/
+android/.gradle/
+*.jks
+*.keystore
+*.pass
+*.p12
+*.pfx

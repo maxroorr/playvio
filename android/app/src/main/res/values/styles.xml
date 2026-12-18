@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="booth">#17122A</color><color name="tile">#1B1430</color>
+<style name="App" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/booth</item><item name="android:colorPrimary">@color/tile</item><item name="android:colorAccent">#FF4F9A</item></style></resources>

@@ -1,0 +1,9 @@
+PLAYVIO uses these works:
+
+mpv (https://mpv.io) with FFmpeg (https://ffmpeg.org), GNU GPL version 2 or later / version 3.
+  Windows build: https://github.com/zhongfly/mpv-winbuild  release 2026-12-18-af46702b05 (unmodified mpv.exe)
+  Android libraries: https://github.com/mpv-android/mpv-android  release 2026-09-17 (unmodified libraries)
+  Complete source code and build scripts are available at those addresses.
+Electron and Chromium (MIT, BSD and others): see LICENSES.chromium.html.
+Outfit typeface: SIL Open Font License 1.1.   Lucide icons: ISC.   qrcode: MIT.
+koffi (Windows API bridge): MIT.

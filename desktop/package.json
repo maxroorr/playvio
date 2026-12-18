@@ -1,0 +1,25 @@
+{
+  "name": "playvio",
+  "version": "1.0.3",
+  "description": "PLAYVIO Media Player",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "NEXORA LLC",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "@electron/asar": "^4.3.4",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "electron": "^39.2.0",
+    "lucide-static": "^1.94.0",
+    "qrcode": "^1.5.4",
+    "resedit": "^3.1.1"
+  },
+  "productName": "PLAYVIO",
+  "dependencies": {
+    "koffi": "^3.5.1"
+  }
+}

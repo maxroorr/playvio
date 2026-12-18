@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta name="theme-color" content="#06222a"><title>PLAYVIO Remote</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}body{background:#06222a;color:#eaf6f2;font:500 16px system-ui,sans-serif;padding:22px 20px 40px;max-width:520px;margin:auto;user-select:none}
+h1{font-size:24px;line-height:1.2;min-height:58px;overflow-wrap:anywhere}p{color:#93bab9;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:650;color:inherit;background:#0b303a;border:0;border-radius:8px;min-height:64px}button:active{background:#1c505c}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.m{background:#ffb22e;color:#2a1a00}
+input{width:100%;margin:18px 0 6px;accent-color:#ffb22e;height:30px}ol{list-style:none;padding:0}li{padding:14px 0;border-bottom:1px solid #1b4550;overflow-wrap:anywhere}h2{font-size:17px;margin-top:26px}
+</style></head><body><h1 id="t">Connecting</h1><p id="c"></p><input id="s" type="range" min="0" max="1000" value="0" aria-label="Position">
+<div class="g"><button data-c="seek" data-v="-10">Back 10</button><button class="m" data-c="pp" id="p">Play</button><button data-c="seek" data-v="10">Ahead 10</button><button data-c="prev">Previous</button><button data-c="sub">Subtitles</button><button data-c="next">Next</button><button data-c="vol" data-v="-5">Volume -</button><button data-c="mute">Mute</button><button data-c="vol" data-v="5">Volume +</button><button data-c="full" style="grid-column:1/-1">Full Screen</button></div><h2>Play Something</h2><ol id="l"></ol>
+<script>
+const $=i=>document.getElementById(i),f=s=>{s=s|0;const h=s/3600|0;return(h?h+':'+String((s/60|0)%60).padStart(2,0):(s/60|0))+':'+String(s%60).padStart(2,0)};
+const go=(c,v=0)=>fetch('do?c='+c+'&v='+v,{method:'POST'}).then(()=>setTimeout(st,150));let d=0,L='',drag=0;
+document.onclick=e=>{const b=e.target.closest('[data-c]');if(b)go(b.dataset.c,b.dataset.v||0)};
+$('s').oninput=()=>drag=1;$('s').onchange=e=>{drag=0;go('seekto',e.target.value/1000*d)};
+async function st(){try{const s=await(await fetch('state')).json();d=s.dur;$('t').textContent=s.title||'Nothing Playing';$('c').textContent=s.dur?f(s.time)+' / '+f(s.dur)+'   Volume '+s.vol+'%':'';$('p').textContent=s.pause||!s.title?'Play':'Pause';if(!drag&&d)$('s').value=s.time/d*1000;
+const j=JSON.stringify(s.list);if(j!==L){L=j;$('l').innerHTML='';s.list.forEach((x,i)=>{const e=document.createElement('li');e.textContent=x;e.dataset.c='item';e.dataset.v=i;$('l').append(e)})}}catch{$('t').textContent='The PC Is Not Answering';$('c').textContent='Keep PLAYVIO open and stay on the same Wi-Fi.'}}
+st();setInterval(st,1500)
+</script></body></html>

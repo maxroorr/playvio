@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+
+// The interface is shared with the Windows app, so it is copied in from /ui at build time.
+def made = layout.buildDirectory.dir('made/assets')
+tasks.register('copyShared', Sync) {
+    into made
+    from('../../ui') { into 'ui'; include 'index.html', 'app.css', 'app.js', 'icons.js', 'logo.js', '*.woff2' }
+    from('../../ui/shaders') { into 'shaders' }
+    from('..') { include 'cacert.pem' }
+    from('../../NOTICE.txt')
+    from('../..') { include 'LICENSE'; rename { 'GPL-3.txt' } }
+}
+android {
+    namespace 'com.nexora.playvio'
+    compileSdk 36
+    defaultConfig { applicationId 'com.nexora.playvio'; minSdk 26; targetSdk 36; versionCode 2; versionName '1.0.1' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets { main { assets.srcDirs = [made.get().asFile]; jniLibs.srcDirs = ['../libs'] } }
+    buildTypes {
+        release { minifyEnabled false; ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' } }
+        debug { ndk { abiFilters 'x86_64' } }
+    }
+    packaging { jniLibs { useLegacyPackaging true; keepDebugSymbols += ['**/*.so'] } }
+    bundle { language { enableSplit = false } }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+tasks.named('preBuild') { dependsOn 'copyShared' }

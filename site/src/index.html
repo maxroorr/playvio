@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLAYVIO Media Player For Windows And Android | Free Download</title>
+<meta name="description" content="PLAYVIO is a free media player for Windows and Android. It plays MKV, MP4, HEVC, AV1, FLAC and more without codec packs, with an equalizer, picture looks, intro skip, clips and a phone remote. No ads and no account.">
+<link rel="canonical" href="https://playvio.nexorallc.co/">
+<meta name="theme-color" content="#17122a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PLAYVIO"><meta property="og:url" content="https://playvio.nexorallc.co/">
+<meta property="og:title" content="PLAYVIO, The Media Player For Everything You Own"><meta property="og:description" content="Free for Windows and Android. No codec packs, no ads, no account.">
+<meta property="og:image" content="https://playvio.nexorallc.co/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PLAYVIO","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, Android 8.0 and later","softwareVersion":"@WINV@","url":"https://playvio.nexorallc.co/","image":"https://playvio.nexorallc.co/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NEXORA LLC","url":"https://www.nexorallc.co/"}}</script>
+</head>
+<body>
+<a class="skip" href="#picture">Skip To Content</a>
+<div class="amb" aria-hidden="true"><i class="on"></i><i></i></div>
+
+<header>
+  <a class="logo" href="/" aria-label="PLAYVIO Home"><img src="/logo-light.svg" alt="PLAYVIO" width="128" height="33"></a>
+  <nav aria-label="Main"><a href="#picture">Picture</a><a href="#sound">Sound</a><a href="#tools">Tools</a><a href="#phone">Phone</a><a href="#keys">Shortcuts</a><a href="#questions">Questions</a></nav>
+  <a class="btn" href="#download">Download</a>
+</header>
+
+<main>
+<section class="hero" id="top" data-ch="Start">
+  <h1>The Media Player For Everything You Own</h1>
+  <p class="lead">Films, shows, music and live streams, on Windows and Android. Free, with no ads and no account.</p>
+  <div class="get">
+    <a class="btn big" href="@WIN@">@i:win@<span>Download For Windows</span></a>
+    <a class="btn big glass" href="@APK@">@i:android@<span>Download For Android</span></a>
+  </div>
+  <div class="flow" id="flow" tabindex="0" role="group" aria-label="Demo films. Use the left and right arrow keys to choose one."></div>
+  <div class="bar" id="bar">
+    <button class="pp" data-a="pp" aria-label="Play">@i:play@</button>
+    <div class="bt"><b id="bn">Copper Sky</b><div class="trk"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"></div></div>
+    <span class="tm" id="tm">0:24</span>
+    <button class="ib" data-a="prev" aria-label="Previous Film">@i:left@</button><button class="ib flip" data-a="next" aria-label="Next Film">@i:left@</button>
+  </div>
+  <p class="hint">This Is Live. Press Play, Or Drag The Films.</p>
+</section>
+
+<section class="split" id="picture" data-f="neon" data-ch="Picture">
+  <div class="txt">
+    <h2>Change The Look While It Plays</h2>
+    <p>Seven looks are one tap away, with sliders for brightness, contrast, colour, shadows and hue. Pick one and watch the film change.</p>
+    <div class="chips" id="looks" role="group" aria-label="Picture Look"></div>
+    <p>Speed runs from 0.25x to 4x, and voices keep their natural pitch.</p>
+    <div class="chips" id="speeds" role="group" aria-label="Speed"></div>
+  </div>
+  <div class="screen" id="pscreen"><video src="/m/neon.mp4" poster="/m/neon.webp" muted loop playsinline preload="none" aria-label="Demo film of a city at night"></video><div class="sub" aria-hidden="true">The City Never Sleeps.</div><div class="tag" id="ptag">Natural, 1x</div></div>
+</section>
+
+<section class="sound" id="sound" data-f="copper" data-ch="Sound">
+  <div class="txt mid">
+    <h2>An Equalizer You Can Hear Right Now</h2>
+    <p>Press play, then move the bands. PLAYVIO has the same ten, along with night mode, clear dialogue, extra bass and volume up to 200%.</p>
+  </div>
+  <div class="desk">
+    <div class="song"><img src="/m/copper.webp" alt="" width="1280" height="720" loading="lazy"><button class="pp" id="aplay" aria-label="Play Golden Hour">@i:play@</button><div><b>Golden Hour</b><span>Demo Song</span></div></div>
+    <canvas id="viz" aria-hidden="true"></canvas>
+    <div class="eq" id="eq"></div>
+    <div class="chips" id="pres" role="group" aria-label="Equalizer Preset"></div>
+  </div>
+</section>
+
+<section id="tools" data-f="ocean" data-ch="Tools">
+  <div class="txt mid">
+    <h2>One Timeline, Many Helpers</h2>
+    <p>Drag the playhead across this episode and see what PLAYVIO does at each moment.</p>
+  </div>
+  <div class="ep">
+    <div class="epv"><video src="/m/ocean.mp4" poster="/m/ocean.webp" muted playsinline preload="none" aria-label="Demo episode"></video><button class="skipin" id="skipin">Skip Intro</button>
+      <div class="epn" id="epn"><h3></h3><p></p></div></div>
+    <div class="line" id="line"><div class="seg intro" style="left:6%;width:14%"><span>Intro</span></div><div class="seg loop" style="left:46%;width:16%"><span>A-B</span></div><div class="pin" style="left:34%">@i:book@</div><div class="seg next" style="left:93%;width:7%"><span>Next</span></div><input type="range" id="head" min="0" max="1000" value="90" aria-label="Episode Position"></div>
+  </div>
+</section>
+
+<section class="look" id="tour" data-f="copper" data-ch="Tour">
+  <div class="txt mid"><h2>See The Windows App</h2></div>
+  <div class="win"><img id="shot" src="/m/shot-home.webp" width="1920" height="1170" alt="PLAYVIO home screen with films in a 3D cover flow" loading="lazy"></div>
+  <div class="chips mid" id="shots" role="tablist" aria-label="Windows Screens"></div>
+</section>
+
+<section class="split rev" id="phone" data-f="ocean" data-ch="Phone">
+  <div class="txt">
+    <h2>Made For Your Thumb</h2>
+    <p>The Android app finds the videos and songs already on your phone, then gets out of the way.</p>
+    <dl class="gest">
+      <div><dt>@i:vol@Slide Right Side</dt><dd>Volume</dd></div><div><dt>@i:sun@Slide Left Side</dt><dd>Brightness</dd></div><div><dt>@i:fwd10@Double Tap</dt><dd>Skip Ahead Or Back</dd></div><div><dt>@i:speed@Hold</dt><dd>Play Faster</dd></div><div><dt>@i:mini@Leave The App</dt><dd>Pop-Up Player</dd></div><div><dt>@i:music@Screen Off</dt><dd>Music Keeps Playing</dd></div>
+    </dl>
+    <p>On Windows, scan a code and your phone becomes the remote. It works over your own Wi-Fi.</p>
+  </div>
+  <div class="phones" aria-hidden="false"><img src="/m/phone-3.webp" width="620" height="1333" alt="Song screen on a phone" loading="lazy"><img src="/m/phone-1.webp" width="620" height="1333" alt="Home screen on a phone" loading="lazy"><img src="/m/phone-4.webp" width="620" height="1333" alt="Video library on a phone" loading="lazy"></div>
+</section>
+
+<section id="all" data-f="northern" data-ch="Features">
+  <div class="txt mid"><h2>Everything Inside</h2></div>
+  <div class="cols">
+    <div><h3>@i:video@Plays</h3><ul><li>MKV, MP4, AVI, MOV, WebM, TS And More</li><li>H.264, HEVC, AV1 And VP9</li><li>MP3, FLAC, WAV, AAC, Opus And More</li><li>Network Links And M3U Channel Lists</li><li>Decoding On The Graphics Chip</li></ul></div>
+    <div><h3>@i:sub@Subtitles</h3><ul><li>SRT, ASS, VTT And Built-In Tracks</li><li>Two Subtitles At Once</li><li>Timing, Size, Colour And Position</li><li>Urdu, Arabic And Other Scripts</li></ul></div>
+    <div><h3>@i:folder@Library</h3><ul><li>Episodes Grouped Into Seasons</li><li>Resume Where You Stopped</li><li>Playlists, Favourites And Queue</li><li>Private Session That Saves No History</li></ul></div>
+    <div><h3>@i:cut@Extras</h3><ul><li>Save A Clip As MP4, GIF Or MP3</li><li>Screenshots And Frame Steps</li><li>Sleep Timer And Bookmarks</li><li>Mini Window Over Other Apps</li><li>Three Themes: Dusk, Day, Midnight</li></ul></div>
+  </div>
+  <p class="note">GIF and MP3 clips, the phone remote and the mini window are in the Windows app. The Android app saves MP4 clips and has a pop-up player.</p>
+</section>
+
+<section id="keys" data-f="neon" data-ch="Shortcuts">
+  <div class="txt mid"><h2>Shortcuts Worth Learning</h2><p>Press a key on your keyboard, or point at one here.</p></div>
+  <div class="kb" id="kb" aria-hidden="true"></div>
+  <p class="kout" id="kout" aria-live="polite">Space: Play Or Pause</p>
+</section>
+
+<section id="download" data-f="copper" data-ch="Download">
+  <div class="txt mid"><h2>Get PLAYVIO</h2><p>Free on both. No trial, no account.</p></div>
+  <div class="dl">
+    <div class="d"><h3>@i:win@Windows</h3><p>Windows 10 or 11, 64-bit</p><a class="btn big" href="@WIN@">Download For Windows</a><dl><dt>Version</dt><dd>@WINV@</dd><dt>Size</dt><dd>@WINS@</dd></dl><details><summary>Check The File (SHA-256)</summary><code>@WINH@</code></details></div>
+    <div class="d"><h3>@i:android@Android</h3><p>Android 8.0 or newer phones and tablets</p><a class="btn big" href="@APK@">Download For Android</a><dl><dt>Version</dt><dd>@APKV@</dd><dt>Size</dt><dd>@APKS@</dd></dl><details><summary>Check The File (SHA-256)</summary><code>@APKH@</code></details></div>
+  </div>
+</section>
+
+<section id="questions" data-f="northern" data-ch="Questions">
+  <div class="txt mid"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>Is PLAYVIO Really Free?</summary><p>Yes. There are no ads, no paid plan and no account.</p></details>
+    <details><summary>Does It Send My Files Anywhere?</summary><p>No. Your library, history and playlists stay on your device. PLAYVIO uses the internet only when you open a link or a channel list yourself. Read the <a href="/privacy">Privacy Policy</a>.</p></details>
+    <details><summary>Why Does Windows Ask Me To Confirm The Download?</summary><p>PLAYVIO is new, so Windows may not recognise the installer yet. You can compare the SHA-256 code above with your file before you open it.</p></details>
+    <details><summary>How Do I Install The Android File?</summary><p>Open the downloaded APK. Android asks once for permission to install apps from your browser, then installs PLAYVIO.</p></details>
+    <details><summary>Do I Need A Codec Pack?</summary><p>No. Everything needed for playback is included.</p></details>
+    <details><summary>Does PLAYVIO Come With Films Or Channels?</summary><p>No. It plays the files and links you already have. Please play only what you have the right to watch.</p></details>
+    <details><summary>Is The Source Code Open?</summary><p>Yes, under the GNU GPL version 3. PLAYVIO is built on the mpv and FFmpeg projects. See the <a href="https://github.com/maxroorr/playvio">code on GitHub</a>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="/logo-light.svg" alt="PLAYVIO" width="112" height="29" loading="lazy">
+  <nav aria-label="Footer"><a href="/privacy">Privacy Policy</a><a href="https://github.com/maxroorr/playvio">Source Code</a><a href="https://github.com/maxroorr/playvio/releases">All Versions</a><a href="mailto:support@nexorallc.co">support@nexorallc.co</a></nav>
+  <p>Made By <a href="https://www.nexorallc.co">NEXORA LLC</a>, Also On <a href="https://www.linkedin.com/company/nexorallc-official">LinkedIn</a></p>
+</footer>
+
+<div class="dock" id="dock" hidden><button class="pp" data-a="chap" aria-label="Next Section">@i:play@</button><b id="dn">Start</b><div class="dt" id="dt"></div></div>
+<script src="/site.js?v=1" defer></script>
+</body>
+</html>

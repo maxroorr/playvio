@@ -1,0 +1,33 @@
+{
+ "PLAYVIO-Setup.exe": {
+  "sha256": "aefa164c064ceb7ce8f01ddb606175bdd2fc5f5a3444acc74d3ab099519f3ea6",
+  "type": "application/octet-stream",
+  "save": "PLAYVIO-Setup-1.0.3.exe",
+  "parts": [
+   {
+    "name": "aefa164c06.00.bin",
+    "size": 20971520
+   },
+   {
+    "name": "aefa164c06.01.bin",
+    "size": 20971520
+   },
+   {
+    "name": "aefa164c06.02.bin",
+    "size": 20971520
+   },
+   {
+    "name": "aefa164c06.03.bin",
+    "size": 20971520
+   },
+   {
+    "name": "aefa164c06.04.bin",
+    "size": 20971520
+   },
+   {
+    "name": "aefa164c06.05.bin",
+    "size": 19755975
+   }
+  ]
+ }
+}

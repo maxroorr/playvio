@@ -29,5 +29,20 @@
     "size": 19755975
    }
   ]
+ },
+ "PLAYVIO-Android.apk": {
+  "sha256": "0d60a40e3941aa2ccf7793b255fa5d7083a1e274605b26d366950c8d489ff5b7",
+  "type": "application/vnd.android.package-archive",
+  "save": "PLAYVIO-1.0.1.apk",
+  "parts": [
+   {
+    "name": "0d60a40e39.00.bin",
+    "size": 20971520
+   },
+   {
+    "name": "0d60a40e39.01.bin",
+    "size": 7650628
+   }
+  ]
  }
 }

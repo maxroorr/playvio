@@ -31,16 +31,16 @@
   ]
  },
  "PLAYVIO-Android.apk": {
-  "sha256": "0d60a40e3941aa2ccf7793b255fa5d7083a1e274605b26d366950c8d489ff5b7",
+  "sha256": "876f0d4675b714f1440447f3201b62077435227eeeaf9a7035d5d162e215067e",
   "type": "application/vnd.android.package-archive",
-  "save": "PLAYVIO-1.0.1.apk",
+  "save": "PLAYVIO-1.0.2.apk",
   "parts": [
    {
-    "name": "0d60a40e39.00.bin",
+    "name": "876f0d4675.00.bin",
     "size": 20971520
    },
    {
-    "name": "0d60a40e39.01.bin",
+    "name": "876f0d4675.01.bin",
     "size": 7650628
    }
   ]

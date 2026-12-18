@@ -209,7 +209,7 @@ const api = {
   win(v, d) { if (v === 'min') { if (mini) toggleMini(); base.minimize(); } else if (v === 'max') { if (full) return toggleFull(); base.isMaximized() ? base.unmaximize() : base.maximize(); sync(); } else if (v === 'close') quit(); else if (v === 'full') toggleFull(); else if (v === 'mini') toggleMini(); else if (v === 'drop') drop(); else pointer(v, d); },
   now(n) { cur = n; bars(); const t = n ? n.title + ' - PLAYVIO' : 'PLAYVIO'; base.setTitle(t); base.setProgressBar(n && n.dur ? Math.min(1, n.time / n.dur) : -1, { mode: n?.pause ? 'paused' : 'normal' }); const on = n && !n.pause && !n.audio; if (on && blocker === null) blocker = powerSaveBlocker.start('prevent-display-sleep'); else if (!on && blocker !== null) { powerSaveBlocker.stop(blocker); blocker = null; } },
   remote, remotestate(v) { const w = waitState; waitState = []; w.forEach(f => f(v)); },
-  defapp: () => shell.openExternal('ms-settings:defaultapps'), licences: () => shell.openPath(path.join(RES, 'licences')), screen() {}, levels: () => ({ vol: 50, br: 50 }), bars() {}, bg() {}
+  policy: () => shell.openExternal('https://playvio.nexorallc.co/privacy'), defapp: () => shell.openExternal('ms-settings:defaultapps'), licences: () => shell.openPath(path.join(RES, 'licences')), screen() {}, levels: () => ({ vol: 50, br: 50 }), bars() {}, bg() {}
 };
 ipcMain.handle('c', (e, n, ...a) => { if (e.sender !== ov.webContents) return; if (!Object.hasOwn(api, n)) return; return api[n](...a); });
 
